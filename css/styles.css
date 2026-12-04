@@ -1,0 +1,1944 @@
+/* ==========================================================================
+   ARJUN & SIYA — LUXURY VINTAGE FLORAL WEDDING INVITATION
+   Palette: Soft Ivory, Champagne Gold, Dusty Lavender, Muted Rose, Sage
+   ========================================================================== */
+
+:root {
+  --ivory: #FAF5EC;
+  --ivory-deep: #F3EAD9;
+  --cream: #FBF8F2;
+  --champagne: #C4A05A;
+  --champagne-light: #E2CB96;
+  --champagne-dark: #8E6D31;
+  --lavender: #9B86B8;
+  --lavender-soft: #CFC2E3;
+  --lavender-pale: #EFE8F8;
+  --lavender-deep: #6C568B;
+  --rose: #D4939E;
+  --rose-soft: #EBC3CA;
+  --sage: #85997E;
+  --plum-ink: #3A2C3B;
+  --plum-body: #564657;
+  --plum-muted: #7C6B7D;
+
+  --font-script: 'Great Vibes', cursive;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-quote: 'Lora', Georgia, serif;
+
+  --shadow-card: 0 28px 72px rgba(8, 5, 12, 0.56), 0 8px 24px rgba(20, 14, 24, 0.35);
+  --shadow-coupon: 0 18px 42px rgba(8, 5, 12, 0.44), 0 4px 12px rgba(20, 14, 24, 0.28);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #4E4151;
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(196, 178, 214, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 80% 34%, rgba(226, 198, 138, 0.12) 0%, transparent 48%),
+    radial-gradient(circle at 50% 82%, rgba(212, 162, 174, 0.12) 0%, transparent 52%),
+    linear-gradient(180deg, #4A3D4D 0%, #5B4C5E 48%, #413544 100%);
+  color: var(--plum-ink);
+  font-family: var(--font-serif);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+
+body.is-locked {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Global Particle Canvas */
+#ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 45;
+}
+
+/* Shared Textured Cotton Paper Surface */
+.paper-surface,
+.coupon-paper {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(255, 253, 249, 0.85) 0%, rgba(246, 238, 224, 0.92) 70%, rgba(237, 226, 208, 0.96) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.paper-surface::after,
+.coupon-paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0.42;
+  filter: url(#paper-grain);
+  pointer-events: none;
+}
+
+.floral-crisp {
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.door-floral .floral-crisp {
+  filter: drop-shadow(0 2px 4px rgba(68, 56, 60, 0.14));
+}
+
+.floral-mirror {
+  transform: scaleX(-1);
+}
+
+/* ==========================================================================
+   FLOATING CONTROLS (MUSIC & REPLAY)
+   ========================================================================== */
+.floating-controls {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.floating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(196, 160, 90, 0.48);
+  background: rgba(251, 248, 242, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--plum-ink);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(58, 44, 59, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.35s ease;
+}
+
+.floating-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--champagne);
+  box-shadow: 0 10px 24px rgba(58, 44, 59, 0.14);
+}
+
+.floating-pill.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+}
+
+.music-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.music-bars span {
+  display: block;
+  width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--lavender-deep);
+  transition: height 0.2s ease;
+}
+
+.music-bars span:nth-child(2) { height: 8px; }
+.music-bars span:nth-child(3) { height: 5px; }
+
+#music-btn.is-playing .music-bars span {
+  animation: musicWave 0.9s ease-in-out infinite alternate;
+}
+#music-btn.is-playing .music-bars span:nth-child(2) { animation-delay: 0.22s; }
+#music-btn.is-playing .music-bars span:nth-child(3) { animation-delay: 0.44s; }
+#music-btn.is-playing {
+  border-color: var(--lavender);
+  background: rgba(239, 232, 248, 0.92);
+}
+
+@keyframes musicWave {
+  0% { height: 3px; }
+  100% { height: 12px; }
+}
+
+/* ==========================================================================
+   STAGE 1: CLOSED WEDDING INVITATION ENVELOPE (3D BOOK)
+   ========================================================================== */
+.envelope-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.7s ease;
+}
+
+.envelope-stage.is-opened {
+  pointer-events: none;
+}
+
+.envelope-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: #4E4151;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(98, 82, 102, 0.72) 0%, rgba(65, 53, 68, 0.96) 100%);
+  z-index: 0;
+}
+
+.envelope-book {
+  position: relative;
+  width: min(94vw, 540px);
+  height: min(94dvh, 850px);
+  min-height: 620px;
+  perspective: 2200px;
+  z-index: 2;
+  background: transparent;
+}
+
+/* Folding Doors */
+.envelope-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  background: transparent;
+  z-index: 4;
+}
+
+/* Exact Inside Card Face Directly Behind Doors */
+.book-inside-card {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #FAF4E8;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.door-front,
+.door-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.door-front {
+  background-color: #E6DFCA;
+  box-shadow: 0 22px 55px rgba(58, 44, 59, 0.14);
+}
+
+.door-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, #FCF9F3 0%, #F3ECE0 100%);
+  border: 1px solid rgba(196, 160, 90, 0.28);
+  box-shadow: inset 0 0 32px rgba(196, 160, 90, 0.12);
+}
+
+/* Warm Antique Oatmeal-Cream Linen Texture (Matching Reference Photo) */
+.linen-surface {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-color: #E6DFCA;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(122, 110, 88, 0.065) 0px,
+      rgba(122, 110, 88, 0.065) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(116, 104, 82, 0.072) 0px,
+      rgba(116, 104, 82, 0.072) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(ellipse at 50% 44%, rgba(246, 241, 226, 0.6) 0%, rgba(228, 221, 200, 0.78) 72%, rgba(214, 206, 184, 0.9) 100%);
+}
+
+.linen-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.48;
+  filter: url(#paper-grain);
+  pointer-events: none;
+}
+
+.door-left {
+  left: 0;
+  transform-origin: left center;
+  box-shadow: inset -12px 0 26px rgba(72, 58, 44, 0.08);
+}
+
+.door-right {
+  right: 0;
+  transform-origin: right center;
+  box-shadow: inset 12px 0 26px rgba(72, 58, 44, 0.08);
+}
+
+.door-seam-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 26px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.door-left .door-seam-shadow {
+  right: 0;
+  background: linear-gradient(to left, rgba(66, 52, 40, 0.14), transparent);
+}
+
+.door-right .door-seam-shadow {
+  left: 0;
+  background: linear-gradient(to right, rgba(66, 52, 40, 0.12), transparent);
+}
+
+/* Recessed Physical Center Groove Between Doors */
+.envelope-center-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    rgba(92, 74, 56, 0.18) 0%,
+    rgba(56, 42, 32, 0.58) 46%,
+    rgba(255, 252, 245, 0.72) 78%,
+    transparent 100%
+  );
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Symmetrical Top-to-Bottom Embroidered Floral Borders */
+.door-floral {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 118%;
+  display: flex;
+  align-items: stretch;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.door-floral-left {
+  left: 0;
+}
+
+.door-floral-right {
+  right: 0;
+  justify-content: flex-end;
+}
+
+.door-floral img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  opacity: 0.96;
+}
+
+/* Subtle Sparkle Effect Around Flowers */
+.floral-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF8DC 0%, #DFBE78 48%, transparent 74%);
+  box-shadow: 0 0 10px rgba(226, 203, 150, 0.9);
+  animation: sparkleTwinkle 3.2s ease-in-out infinite;
+}
+
+.sparkle::before,
+.sparkle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 248, 224, 0.92);
+}
+
+.sparkle::before { width: 13px; height: 1px; }
+.sparkle::after { width: 1px; height: 13px; }
+
+.sparkle.s1 { top: 15%; left: 22%; animation-delay: 0s; }
+.sparkle.s2 { top: 27%; left: 48%; animation-delay: 0.8s; width: 5px; height: 5px; }
+.sparkle.s3 { top: 52%; left: 10%; animation-delay: 1.5s; }
+.sparkle.s4 { top: 76%; left: 32%; animation-delay: 2.1s; width: 6px; height: 6px; }
+.sparkle.s5 { top: 88%; left: 20%; animation-delay: 2.7s; width: 5px; height: 5px; }
+
+.door-floral-right .sparkle.s1 { left: auto; right: 22%; }
+.door-floral-right .sparkle.s2 { left: auto; right: 48%; }
+.door-floral-right .sparkle.s3 { left: auto; right: 10%; }
+.door-floral-right .sparkle.s4 { left: auto; right: 32%; }
+.door-floral-right .sparkle.s5 { left: auto; right: 20%; }
+
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0.18; transform: scale(0.65) rotate(0deg); }
+  50% { opacity: 0.95; transform: scale(1.15) rotate(28deg); }
+}
+
+/* ==========================================================================
+   LUXURY CENTER CHAMPAGNE-GOLD & LAVENDER-CRYSTAL ZIPPER
+   ========================================================================== */
+.zipper-assembly {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  z-index: 15;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  will-change: opacity;
+}
+
+.zipper-assembly:active {
+  cursor: grabbing;
+}
+
+.zipper-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* ==========================================================================
+   ENVELOPE CENTER INSTRUCTION & GLOWING ARROW
+   ========================================================================== */
+.envelope-prompt {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform: translateX(-50%);
+  z-index: 16;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+  width: 78%;
+  padding: 12px 16px;
+  background: radial-gradient(ellipse at center, rgba(235, 228, 211, 0.92) 0%, rgba(235, 228, 211, 0.7) 48%, transparent 76%);
+  pointer-events: none;
+}
+
+.prompt-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.24rem, 3.8vw, 1.54rem);
+  color: var(--plum-ink);
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 10px rgba(250, 245, 236, 0.95);
+}
+
+.glow-arrow-btn {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid rgba(155, 134, 184, 0.55);
+  background: radial-gradient(circle, rgba(245, 238, 253, 0.96) 0%, rgba(226, 212, 244, 0.85) 100%);
+  color: var(--lavender-deep);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow:
+    0 0 22px rgba(155, 134, 184, 0.55),
+    0 6px 18px rgba(72, 54, 92, 0.16);
+  animation: arrowFloat 2.1s ease-in-out infinite;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glow-arrow-btn:hover {
+  transform: scale(1.07);
+  box-shadow:
+    0 0 30px rgba(155, 134, 184, 0.78),
+    0 8px 22px rgba(72, 54, 92, 0.22);
+}
+
+.arrow-halo {
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 1px solid rgba(155, 134, 184, 0.48);
+  animation: haloPulse 2.1s ease-out infinite;
+  pointer-events: none;
+}
+
+.arrow-svg {
+  width: 24px;
+  height: 30px;
+}
+
+.prompt-sub {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lavender-deep);
+  font-weight: 600;
+  text-shadow: 0 1px 10px rgba(250, 245, 236, 0.95);
+}
+
+@keyframes arrowFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
+
+@keyframes haloPulse {
+  0% { transform: scale(0.92); opacity: 0.85; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+/* ==========================================================================
+   STAGE 2: INSIDE INVITATION EXPERIENCE
+   ========================================================================== */
+.invitation-experience {
+  position: relative;
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  padding-bottom: 60px;
+}
+
+.invitation-experience.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* --------------------------------------------------------------------------
+   MAIN WEDDING INVITATION CARD (IMAGE-2 ARCHED FLORAL LAYOUT)
+   -------------------------------------------------------------------------- */
+.section-main-card {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: max(12px, calc((100dvh - min(94dvh, 850px)) / 2)) 12px 20px;
+}
+
+.luxury-card {
+  position: relative;
+  width: min(94vw, 540px);
+  border-radius: 6px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  text-align: center;
+  background-color: #FAF4E8;
+}
+
+.arch-luxury-card {
+  height: min(94dvh, 850px);
+  min-height: 640px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Edge-Hugging Outer Botanical Border — Leaves Wide Clean Open Center */
+.arch-frame-img {
+  position: absolute;
+  inset: -1.5%;
+  width: 103%;
+  height: 103%;
+  object-fit: fill;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Generous Centered Box Strictly Inside Measured Clear Ivory Interior (Zero Floral Overlap) */
+.arch-card-content {
+  position: absolute;
+  top: 26.5%;
+  bottom: 22%;
+  left: 16%;
+  right: 16%;
+  padding: 8px 0 6px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.couple-names-arch {
+  font-family: var(--font-script);
+  font-weight: 400;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.94;
+}
+
+.couple-names-arch .name-word {
+  font-size: clamp(2.75rem, 6.7dvh, 4.2rem);
+  color: #4D2F56;
+  text-shadow: 0 1px 6px rgba(196, 160, 90, 0.16);
+}
+
+.couple-names-arch .name-amp-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0;
+}
+
+.couple-names-arch .amp-line {
+  width: 38px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168, 134, 72, 0.85), transparent);
+}
+
+.couple-names-arch .name-amp {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.18rem, 2.5dvh, 1.56rem);
+  color: var(--champagne-dark);
+}
+
+.arch-divider {
+  width: min(74%, 230px);
+  margin: 0 auto;
+}
+
+.arch-divider .diamond {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border: 1px solid var(--champagne);
+  background: rgba(196, 160, 90, 0.3);
+  flex-shrink: 0;
+}
+
+/* Large, Clear Core Details Evenly Distributed Inside Open Frame */
+.arch-card-content .blessings-line {
+  font-size: clamp(0.62rem, 1.42dvh, 0.82rem);
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  color: #554259;
+  max-width: 98%;
+  margin: 0;
+}
+
+.arch-card-content .main-date-badge {
+  font-size: clamp(0.84rem, 1.9dvh, 1.08rem);
+  letter-spacing: 0.16em;
+  padding: 6px 20px;
+  margin: 0;
+}
+
+.arch-card-content .shubh-vivah-title {
+  font-size: clamp(1.08rem, 2.45dvh, 1.42rem);
+  letter-spacing: 0.24em;
+  margin: 0;
+}
+
+.arch-card-content .main-venue-block .venue-label {
+  font-size: clamp(0.64rem, 1.32dvh, 0.78rem);
+  margin-bottom: 2px;
+}
+
+.arch-card-content .main-venue-block .venue-name {
+  font-size: clamp(1.18rem, 2.6dvh, 1.5rem);
+  line-height: 1.2;
+  color: #3E2645;
+  margin-bottom: 3px;
+}
+
+.arch-card-content .main-venue-block .venue-address {
+  font-size: clamp(0.86rem, 1.88dvh, 1.08rem);
+  line-height: 1.28;
+  max-width: 98%;
+  margin: 0 auto;
+  color: #56425A;
+}
+
+/* Double Embossed Champagne-Gold Border */
+.card-gold-frame {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.outer-frame {
+  inset: 12px;
+  border: 1.4px solid rgba(196, 160, 90, 0.62);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+.inner-frame {
+  inset: 19px;
+  border: 0.9px solid rgba(196, 160, 90, 0.36);
+}
+
+/* Four-Corner Watercolor Florals */
+.card-florals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.card-corner {
+  position: absolute;
+  width: clamp(128px, 29vw, 205px);
+  height: auto;
+  opacity: 0.92;
+}
+
+.card-corner.tl { top: -8px; left: -8px; }
+.card-corner.tr { top: -8px; right: -8px; transform: scaleX(-1); }
+.card-corner.bl { bottom: -8px; left: -8px; transform: scaleY(-1); }
+.card-corner.br { bottom: -8px; right: -8px; transform: scale(-1, -1); }
+
+.side-filigree {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 190px;
+  opacity: 0.72;
+}
+.left-filigree { left: 16px; }
+.right-filigree { right: 16px; }
+
+@media (max-width: 480px) {
+  .side-filigree { display: none; }
+}
+
+.card-content {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Circular Floral Wreath */
+.wreath-container {
+  position: relative;
+  width: clamp(148px, 34vw, 198px);
+  height: clamp(148px, 34vw, 198px);
+  margin-bottom: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.wreath-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: gentleBreathe 7s ease-in-out infinite;
+}
+
+.wreath-monogram {
+  position: absolute;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-family: var(--font-script);
+  font-size: clamp(1.9rem, 5vw, 2.45rem);
+  color: var(--champagne-dark);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.wreath-monogram .amp {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.62em;
+  color: var(--lavender-deep);
+}
+
+.wreath-glow {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(226, 203, 150, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes gentleBreathe {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.022) rotate(0.8deg); }
+}
+
+.blessings-line {
+  font-family: var(--font-display);
+  font-size: clamp(0.68rem, 2.2vw, 0.82rem);
+  letter-spacing: 0.22em;
+  color: var(--plum-muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* Thin Gold Ornament Divider */
+.gold-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(74%, 250px);
+  margin: 14px auto;
+  color: var(--champagne);
+}
+
+.gold-ornament.wide {
+  width: min(84%, 320px);
+  margin: 20px auto 16px;
+}
+
+.gold-ornament .line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(196, 160, 90, 0.78), transparent);
+}
+
+/* Grand Calligraphic Couple Names */
+.couple-names {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(3.15rem, 11vw, 5.1rem);
+  line-height: 1.08;
+  margin: 4px 0 6px;
+  background: linear-gradient(135deg, #4B384C 0%, #8C6B32 45%, #5C445D 75%, #A38042 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(196, 160, 90, 0.16));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.22em;
+}
+
+.couple-names .name-amp {
+  font-size: 0.76em;
+  color: var(--champagne-dark);
+  -webkit-text-fill-color: var(--champagne-dark);
+}
+
+.celebration-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 3.4vw, 1.48rem);
+  color: var(--lavender-deep);
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+
+.main-date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 22px;
+  border-top: 1px solid rgba(196, 160, 90, 0.55);
+  border-bottom: 1px solid rgba(196, 160, 90, 0.55);
+  font-family: var(--font-display);
+  font-size: clamp(0.8rem, 2.4vw, 0.95rem);
+  letter-spacing: 0.18em;
+  color: var(--plum-ink);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.main-date-badge .sep {
+  color: var(--champagne);
+  font-weight: 400;
+}
+
+.main-quote {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: clamp(0.98rem, 2.8vw, 1.12rem);
+  color: var(--plum-body);
+  max-width: 440px;
+  margin: 0 auto 12px;
+}
+
+.main-invite-copy {
+  font-family: var(--font-serif);
+  font-size: clamp(1.02rem, 2.9vw, 1.16rem);
+  color: var(--plum-muted);
+  max-width: 450px;
+}
+
+.shubh-vivah-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 3.6vw, 1.42rem);
+  letter-spacing: 0.26em;
+  color: var(--champagne-dark);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.main-venue-block {
+  font-family: var(--font-serif);
+  color: var(--plum-body);
+}
+
+.main-venue-block .venue-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--plum-muted);
+  margin-bottom: 3px;
+}
+
+.main-venue-block .venue-name {
+  font-size: clamp(1.22rem, 3.4vw, 1.42rem);
+  font-weight: 600;
+  color: var(--plum-ink);
+}
+
+.main-venue-block .venue-address {
+  font-size: clamp(0.96rem, 2.7vw, 1.08rem);
+  color: var(--plum-muted);
+}
+
+/* Countdown Timer (Frosted Dark Velvet & Champagne Gold Plaque) */
+.countdown-wrapper {
+  margin-top: 18px;
+  padding: 14px 18px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(216, 185, 121, 0.44);
+  background: rgba(56, 44, 59, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 14px 36px rgba(24, 16, 28, 0.28);
+  text-align: center;
+  width: min(100%, 440px);
+}
+
+.countdown-heading {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #DFC68E;
+  margin-bottom: 10px;
+}
+
+.countdown-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 2.2vw, 14px);
+}
+
+.countdown-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 46px;
+}
+
+.cd-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 4.2vw, 1.6rem);
+  font-weight: 600;
+  color: #FAF4E8;
+  line-height: 1.1;
+}
+
+.cd-label {
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #D2C3DF;
+  margin-top: 2px;
+}
+
+.countdown-sep {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--champagne-light);
+  transform: translateY(-6px);
+}
+
+/* Scroll Down Indicator */
+.scroll-indicator {
+  margin-top: 16px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  color: #E6D3A3;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.88;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.scroll-indicator:hover {
+  opacity: 1;
+  transform: translateY(2px);
+}
+
+.scroll-indicator svg {
+  animation: arrowFloat 2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   WEDDING FUNCTION COUPONS SECTION
+   ========================================================================== */
+.events-section {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 28px 18px 40px;
+  text-align: center;
+}
+
+.section-transition-flourish {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.section-header {
+  margin-bottom: 28px;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 5.5vw, 2.75rem);
+  color: #FAF4E8;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 16px rgba(10, 6, 14, 0.55);
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: clamp(0.98rem, 2.8vw, 1.14rem);
+  color: #D9CBE4;
+  max-width: 500px;
+  margin: 0 auto 24px;
+}
+
+/* Interactive Wedding Ceremonies Ribbon */
+.ceremonies-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(56, 44, 59, 0.68);
+  border: 1px solid rgba(216, 185, 121, 0.36);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 12px 32px rgba(24, 16, 28, 0.26);
+}
+
+.ribbon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #EDE3F5;
+  background: rgba(155, 134, 184, 0.16);
+  border: 1px solid rgba(196, 160, 90, 0.28);
+  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.ribbon-pill .rp-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--champagne-light);
+}
+
+.ribbon-pill:hover {
+  transform: translateY(-2px);
+  background: rgba(196, 160, 90, 0.24);
+  border-color: var(--champagne-light);
+  color: #FFFDF8;
+}
+
+.ribbon-pill.is-royal {
+  background: linear-gradient(135deg, rgba(196, 160, 90, 0.34), rgba(155, 134, 184, 0.26));
+  border-color: rgba(226, 203, 150, 0.62);
+  color: #F7E8C2;
+}
+
+.coupons-stack {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  justify-items: stretch;
+  align-items: stretch;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 0 6px;
+}
+
+/* Equal 2 - 2 Grid for Ceremonies 1 to 6 on Tablet & Desktop */
+@media (min-width: 640px) {
+  .coupons-stack {
+    max-width: 960px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+  }
+  .coupons-stack::before {
+    display: none;
+  }
+  .coupons-stack .coupon-card {
+    height: 100%;
+    min-height: 300px;
+    padding: 28px 22px;
+  }
+  .coupons-stack .coupon-inner {
+    width: 100%;
+    height: 100%;
+    padding: 4px 26px;
+  }
+  .coupons-stack .coupon-venue-foot {
+    margin-top: auto;
+    padding-top: 10px;
+  }
+  .coupons-stack .hospitality-card {
+    grid-column: 1 / -1;
+    min-height: 210px;
+  }
+  .coupons-stack .coupon-royal {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 100%;
+    min-height: 270px;
+    padding: 38px 32px;
+  }
+}
+
+/* Subtle Golden Vertical Sequence Line Connecting Ceremonies 1 -> 6 -> Finale */
+.coupons-stack::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 50%;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(216, 185, 121, 0.48) 6%,
+    rgba(216, 185, 121, 0.48) 94%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Luxury Vintage Coupon / Ticket Card (Sequential Stack, Uniform Size, Cursor-Animated) */
+.coupon-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 256px;
+  border-radius: 10px;
+  padding: 26px 24px;
+  background-color: var(--cream);
+  box-shadow: var(--shadow-coupon);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  --mx: 50%;
+  --my: 50%;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease;
+}
+
+/* Interactive Cursor Spotlight Glow Inside Card */
+.coupon-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 220px at var(--mx) var(--my), rgba(255, 252, 240, 0.52) 0%, rgba(226, 203, 150, 0.16) 45%, transparent 72%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.coupon-card:hover::before {
+  opacity: 1;
+}
+
+.coupon-card:hover {
+  transform: translateY(-7px);
+  box-shadow:
+    0 26px 54px rgba(20, 14, 24, 0.38),
+    0 0 0 1.5px rgba(226, 203, 150, 0.72);
+}
+
+.coupon-icon {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.coupon-card:hover .coupon-icon {
+  transform: translateY(-4px) scale(1.18);
+  filter: drop-shadow(0 6px 12px rgba(196, 160, 90, 0.35));
+}
+
+.coupon-card:hover .ceremony-ribbon-tag {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(196, 160, 90, 0.25);
+}
+
+.coupon-card:hover .coupon-title {
+  letter-spacing: 0.22em;
+}
+
+.coupon-card:hover .coupon-dotted-border {
+  border-width: 1.8px;
+  box-shadow: inset 0 0 18px rgba(226, 203, 150, 0.2);
+}
+
+.coupon-card:hover .haldi-blossom {
+  animation-duration: 1.6s;
+}
+
+.coupon-card:hover .mehndi-paisley {
+  transform: scale(1.14) rotate(-8deg);
+  opacity: 1;
+}
+
+.coupon-card:hover .sangeet-notes {
+  animation-duration: 1s;
+}
+
+.ceremony-ribbon-tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 14px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lavender-deep);
+  background: linear-gradient(135deg, rgba(239, 232, 248, 0.92), rgba(249, 242, 226, 0.9));
+  border: 1px solid rgba(196, 160, 90, 0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.coupon-title {
+  transition: letter-spacing 0.35s ease;
+}
+
+.ceremony-ribbon-tag.royal-tag {
+  color: #72511E;
+  background: linear-gradient(135deg, rgba(244, 229, 191, 0.92), rgba(239, 232, 248, 0.85));
+  border-color: rgba(180, 140, 68, 0.7);
+}
+
+/* Subtle Hover Gold Sheen Sweep */
+.coupon-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 250, 236, 0.45) 50%, transparent 80%);
+  transition: left 0.75s ease;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.coupon-card:hover::after,
+.coupon-card.is-revealed::after {
+  left: 140%;
+}
+
+/* Subtle Living Corner Floral Sway Inside Cards */
+.coupon-card .cf-corner {
+  animation: cornerSway 6.5s ease-in-out infinite;
+}
+.coupon-card .cf-br {
+  animation-delay: -3.2s;
+}
+
+@keyframes cornerSway {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.04) drop-shadow(0 2px 5px rgba(196, 160, 90, 0.16)); }
+}
+
+/* Fine Golden Dotted Ticket Border */
+.coupon-dotted-border {
+  position: absolute;
+  inset: 11px;
+  border-radius: 7px;
+  border: 1.5px dashed rgba(196, 160, 90, 0.62);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Decorative Cut-Out Ticket Edges (Left & Right Notches) */
+.coupon-notch {
+  position: absolute;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #4E4151;
+  transform: translateY(-50%);
+  z-index: 5;
+  box-shadow: inset 0 0 8px rgba(18, 12, 22, 0.35);
+  border: 1px solid rgba(196, 160, 90, 0.45);
+}
+
+.notch-left { left: -15px; }
+.notch-right { right: -15px; }
+
+/* Floral Corners on Coupons */
+.coupon-floral-corners {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cf-corner {
+  position: absolute;
+  width: clamp(68px, 15vw, 96px);
+  height: auto;
+  opacity: 0.88;
+  transition: transform 0.4s ease;
+}
+
+.cf-tl { top: -8px; left: -8px; }
+.cf-tr { top: -8px; right: -8px; transform: scaleX(-1); }
+.cf-bl { bottom: -8px; left: -8px; transform: scaleY(-1); }
+.cf-br { bottom: -8px; right: -8px; transform: scale(-1, -1); }
+
+/* ==========================================================================
+   CEREMONY-SPECIFIC COLOR PALETTES (ALL 7 WEDDING FUNCTIONS)
+   ========================================================================== */
+
+/* 1. HALDI CEREMONY — Warm Sunlit Marigold & Turmeric Gold */
+.coupon-haldi .coupon-paper {
+  background: radial-gradient(ellipse at 50% 42%, #FFF9DF 0%, #FCEEC1 68%, #F6DF9C 100%);
+}
+.coupon-haldi .coupon-dotted-border { border-color: rgba(208, 148, 32, 0.72); }
+.coupon-haldi .ceremony-ribbon-tag {
+  color: #8D5C0B;
+  background: linear-gradient(135deg, rgba(255, 244, 198, 0.95), rgba(248, 221, 134, 0.85));
+  border-color: rgba(208, 148, 32, 0.55);
+}
+.coupon-haldi .coupon-icon,
+.coupon-haldi .coupon-meta { color: #94610D; border-color: rgba(208, 148, 32, 0.45); }
+.coupon-haldi .coupon-title { color: #4A320A; }
+.haldi-floral-tint { filter: sepia(0.28) saturate(1.45) hue-rotate(6deg); }
+
+/* 2. MEHNDI CEREMONY — Soft Henna Sage & Pistachio Mint */
+.coupon-mehndi .coupon-paper {
+  background: radial-gradient(ellipse at 50% 42%, #F3F8EE 0%, #E1EED8 68%, #CEE2C2 100%);
+}
+.coupon-mehndi .coupon-dotted-border { border-color: rgba(102, 134, 88, 0.72); }
+.coupon-mehndi .ceremony-ribbon-tag {
+  color: #3D5B35;
+  background: linear-gradient(135deg, rgba(236, 246, 229, 0.96), rgba(208, 228, 196, 0.86));
+  border-color: rgba(102, 134, 88, 0.55);
+}
+.coupon-mehndi .coupon-icon,
+.coupon-mehndi .coupon-meta { color: #44653B; border-color: rgba(102, 134, 88, 0.45); }
+.coupon-mehndi .coupon-title { color: #273D22; }
+.coupon-mehndi .cf-corner { filter: hue-rotate(38deg) saturate(0.95); }
+
+/* 3. LADIES SANGEET — Festive Twilight Dusty Lavender & Lilac */
+.coupon-sangeet .coupon-paper {
+  background: radial-gradient(ellipse at 50% 42%, #F7F1FC 0%, #E8DCF6 68%, #D8C6EE 100%);
+}
+.coupon-sangeet .coupon-dotted-border { border-color: rgba(128, 98, 172, 0.72); }
+.coupon-sangeet .ceremony-ribbon-tag {
+  color: #593E80;
+  background: linear-gradient(135deg, rgba(244, 236, 254, 0.96), rgba(220, 202, 244, 0.88));
+  border-color: rgba(128, 98, 172, 0.55);
+}
+.coupon-sangeet .coupon-icon,
+.coupon-sangeet .coupon-meta { color: #63468D; border-color: rgba(128, 98, 172, 0.45); }
+.coupon-sangeet .coupon-title { color: #362350; }
+.coupon-sangeet .cf-corner { filter: hue-rotate(-14deg) saturate(1.1); }
+
+/* 4. BHAT CEREMONY — Warm Saffron-Peach & Kumkum Blush */
+.coupon-bhat .coupon-paper {
+  background: radial-gradient(ellipse at 50% 42%, #FEF3EE 0%, #F9DFD4 68%, #F2C9BA 100%);
+}
+.coupon-bhat .coupon-dotted-border { border-color: rgba(186, 102, 84, 0.72); }
+.coupon-bhat .ceremony-ribbon-tag {
+  color: #8A4134;
+  background: linear-gradient(135deg, rgba(254, 240, 234, 0.96), rgba(246, 208, 194, 0.88));
+  border-color: rgba(186, 102, 84, 0.55);
+}
+.coupon-bhat .coupon-icon,
+.coupon-bhat .coupon-meta,
+.coupon-bhat .coupon-time { color: #96493B; border-color: rgba(186, 102, 84, 0.45); }
+.coupon-bhat .coupon-title { color: #54251D; }
+.coupon-bhat .cf-corner { filter: sepia(0.18) saturate(1.18) hue-rotate(-10deg); }
+
+/* 5. PARTY CEREMONY — Sparkling Champagne-Rose & Blush Pink */
+.coupon-party .coupon-paper {
+  background: radial-gradient(ellipse at 50% 42%, #FEF3F6 0%, #F7DEE6 68%, #EEC7D4 100%);
+}
+.coupon-party .coupon-dotted-border { border-color: rgba(176, 94, 122, 0.7); }
+.coupon-party .ceremony-ribbon-tag {
+  color: #823953;
+  background: linear-gradient(135deg, rgba(254, 240, 245, 0.96), rgba(242, 206, 220, 0.88));
+  border-color: rgba(176, 94, 122, 0.55);
+}
+.coupon-party .coupon-icon,
+.coupon-party .coupon-meta,
+.coupon-party .coupon-time { color: #8F425D; border-color: rgba(176, 94, 122, 0.45); }
+.coupon-party .coupon-title { color: #4E1F31; }
+.coupon-party .cf-corner { filter: saturate(1.16) hue-rotate(-6deg); }
+
+/* 6. BARAAT CEREMONY — Regal Wine-Plum & Antique Gold */
+.coupon-baraat .coupon-paper {
+  background: radial-gradient(ellipse at 50% 42%, #FAF0F3 0%, #EED5DE 68%, #E2BDCB 100%);
+}
+.coupon-baraat .coupon-dotted-border { border-color: rgba(138, 66, 90, 0.72); }
+.coupon-baraat .ceremony-ribbon-tag {
+  color: #6B2A40;
+  background: linear-gradient(135deg, rgba(250, 236, 241, 0.96), rgba(232, 194, 207, 0.88));
+  border-color: rgba(138, 66, 90, 0.58);
+}
+.coupon-baraat .coupon-icon,
+.coupon-baraat .coupon-meta,
+.coupon-baraat .coupon-time { color: #783149; border-color: rgba(138, 66, 90, 0.48); }
+.coupon-baraat .coupon-title { color: #431827; }
+
+.haldi-blossom {
+  position: absolute;
+  pointer-events: none;
+  animation: marigoldSway 5s ease-in-out infinite;
+}
+
+.haldi-blossom.tr-accent { top: 4px; right: 4px; }
+.haldi-blossom.bl-accent { bottom: 4px; left: 4px; animation-delay: -2.5s; }
+
+@keyframes marigoldSway {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(7deg) scale(1.06); }
+}
+
+/* Mehndi & Sangeet Living Accents */
+.mehndi-paisley {
+  position: absolute;
+  bottom: 14px;
+  left: 18px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.78;
+  animation: paisleyBreathe 4.6s ease-in-out infinite;
+}
+
+@keyframes paisleyBreathe {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.72; }
+  50% { transform: scale(1.09) rotate(-5deg); opacity: 0.96; }
+}
+
+.sangeet-notes {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.78;
+  animation: musicBob 2.6s ease-in-out infinite;
+}
+
+@keyframes musicBob {
+  0%, 100% { transform: translateY(0px) rotate(-3deg); }
+  50% { transform: translateY(-6px) rotate(5deg); }
+}
+
+/* Subtle Icon Glow Ring on Bhat, Party & Baraat Cards */
+.coupon-bhat .coupon-icon svg,
+.coupon-party .coupon-icon svg,
+.coupon-baraat .coupon-icon svg {
+  animation: iconPulseFloat 3.6s ease-in-out infinite;
+}
+
+@keyframes iconPulseFloat {
+  0%, 100% { transform: translateY(0px) scale(1); filter: drop-shadow(0 0 0 rgba(196, 160, 90, 0)); }
+  50% { transform: translateY(-4px) scale(1.06); filter: drop-shadow(0 4px 10px rgba(196, 160, 90, 0.28)); }
+}
+
+/* Coupon Inner Typography */
+.coupon-inner {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 44px;
+}
+
+.coupon-icon {
+  color: var(--champagne-dark);
+  margin-bottom: 8px;
+}
+
+.coupon-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 3.8vw, 1.46rem);
+  letter-spacing: 0.2em;
+  color: var(--plum-ink);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.coupon-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(0.76rem, 2.3vw, 0.88rem);
+  letter-spacing: 0.16em;
+  color: var(--lavender-deep);
+  font-weight: 600;
+  padding: 5px 14px;
+  border-top: 1px solid rgba(196, 160, 90, 0.4);
+  border-bottom: 1px solid rgba(196, 160, 90, 0.4);
+  margin-bottom: 8px;
+}
+
+.meta-dot { color: var(--champagne); }
+
+.coupon-time {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  color: var(--champagne-dark);
+  font-weight: 600;
+  margin-top: 2px;
+  margin-bottom: 8px;
+}
+
+.coupon-quote {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: clamp(0.92rem, 2.5vw, 1.02rem);
+  color: var(--plum-body);
+  max-width: 390px;
+  min-height: 2.7em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.coupon-venue-foot {
+  margin-top: 12px;
+  padding-top: 8px;
+  width: min(82%, 290px);
+  border-top: 1px solid rgba(196, 160, 90, 0.38);
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--plum-muted);
+}
+
+/* Heartfelt Hospitality & Celebration Note Card */
+.hospitality-card .coupon-paper {
+  background: radial-gradient(ellipse at 50% 42%, #FFFDF8 0%, #F6EFE2 70%, #ECE1CE 100%);
+}
+
+.hospitality-copy {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+  line-height: 1.55;
+  color: var(--plum-body);
+  max-width: 440px;
+  margin: 2px auto 14px;
+}
+
+.hospitality-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.hospitality-pills span {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lavender-deep);
+  background: rgba(239, 232, 248, 0.72);
+  border: 1px solid rgba(196, 160, 90, 0.45);
+}
+
+/* Card 7: SHUBH VIVAH Royal Golden Floral Frame */
+.coupon-royal {
+  padding: 36px 28px;
+  border: 1.5px solid rgba(216, 184, 118, 0.9);
+  box-shadow:
+    0 24px 58px rgba(8, 5, 12, 0.56),
+    0 0 28px rgba(196, 160, 90, 0.22);
+}
+
+.coupon-royal .coupon-paper {
+  background: radial-gradient(ellipse at 50% 40%, #FFFDF8 0%, #F9F0DF 68%, #F2E3CA 100%);
+}
+
+.royal-outer-gold-frame {
+  position: absolute;
+  inset: 6px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(196, 160, 90, 0.72);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.coupon-royal .royal-dotted {
+  inset: 14px;
+  border-color: rgba(142, 109, 49, 0.75);
+}
+
+.royal-couple-names {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
+  letter-spacing: 0.14em;
+  color: #4C2C54;
+  line-height: 1.2;
+  margin: 4px 0 10px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+/* ==========================================================================
+   VENUE & GOOGLE MAPS SECTION
+   ========================================================================== */
+.venue-section {
+  max-width: 660px;
+  margin: 12px auto 0;
+  padding: 24px 16px 28px;
+}
+
+.venue-card {
+  position: relative;
+  border-radius: 8px;
+  padding: clamp(38px, 6.5vw, 54px) clamp(24px, 6vw, 48px);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  background-color: var(--cream);
+}
+
+.venue-florals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.vf-corner {
+  position: absolute;
+  width: clamp(82px, 18vw, 118px);
+  height: auto;
+  opacity: 0.85;
+}
+.vf-tl { top: -8px; left: -8px; }
+.vf-br { bottom: -8px; right: -8px; transform: scale(-1, -1); }
+
+.venue-content {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.venue-eyebrow {
+  font-family: var(--font-display);
+  font-size: clamp(0.76rem, 2.5vw, 0.92rem);
+  letter-spacing: 0.24em;
+  color: var(--lavender-deep);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.location-pin-wrap {
+  position: relative;
+  width: 68px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+}
+
+.pin-halo {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(155, 134, 184, 0.32) 0%, transparent 72%);
+  animation: haloPulse 2.4s ease-out infinite;
+}
+
+.location-pin-svg {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 6px 12px rgba(142, 109, 49, 0.2));
+}
+
+.venue-destination-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 5vw, 2.05rem);
+  letter-spacing: 0.16em;
+  color: var(--plum-ink);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.venue-destination-address {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 3vw, 1.22rem);
+  color: var(--plum-muted);
+  max-width: 400px;
+  margin-bottom: 24px;
+}
+
+.map-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #FFFDF8;
+  background: linear-gradient(135deg, #8B73AB 0%, #6D568B 50%, #9E87BD 100%);
+  border: 1px solid rgba(226, 203, 150, 0.65);
+  box-shadow:
+    0 12px 28px rgba(108, 86, 139, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, filter 0.28s ease;
+}
+
+.map-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 34px rgba(108, 86, 139, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  filter: brightness(1.05);
+}
+
+.map-btn:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   FINAL WEDDING CLOSING SECTION
+   ========================================================================== */
+.closing-section {
+  max-width: 660px;
+  margin: 10px auto 0;
+  padding: 20px 16px 40px;
+}
+
+.closing-card {
+  position: relative;
+  border-radius: 8px;
+  padding: clamp(48px, 8vw, 68px) clamp(26px, 6vw, 54px);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  background-color: var(--cream);
+}
+
+.closing-card .card-corner {
+  width: clamp(82px, 18vw, 122px);
+}
+
+.closing-content {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.closing-names {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.9rem, 9.5vw, 4.4rem);
+  line-height: 1.12;
+  background: linear-gradient(135deg, #4B384C 0%, #8C6B32 50%, #5C445D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 6px 0 12px;
+}
+
+.closing-quote {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: clamp(1.05rem, 3vw, 1.24rem);
+  color: var(--lavender-deep);
+  margin-bottom: 12px;
+}
+
+.closing-blessing {
+  font-family: var(--font-serif);
+  font-size: clamp(1.02rem, 2.8vw, 1.18rem);
+  color: var(--plum-muted);
+  max-width: 430px;
+  margin-bottom: 26px;
+}
+
+.closing-signoff {
+  padding-top: 14px;
+  border-top: 1px solid rgba(196, 160, 90, 0.45);
+  min-width: 190px;
+}
+
+.with-love {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  color: var(--champagne-dark);
+  margin-bottom: 4px;
+}
+
+.the-families {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  letter-spacing: 0.22em;
+  color: var(--plum-ink);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   RESPONSIVE REFINEMENTS
+   ========================================================================== */
+@media (max-width: 420px) {
+  .arch-card-content {
+    left: 15.5%;
+    right: 15.5%;
+  }
+  .coupon-card {
+    padding: 24px 16px;
+    min-height: 236px;
+  }
+  .cf-corner {
+    width: 62px;
+  }
+  .coupon-inner {
+    padding: 4px 20px;
+  }
+  .floating-pill span:not(.music-bars) {
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wreath-img, .glow-arrow-btn, .arrow-halo, .pin-halo, .sparkle, .scroll-indicator svg {
+    animation: none !important;
+  }
+}
